@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TriageAI — Autonomous Product & Engineering Agent</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">T</div>
+      <div>
+        <div class="brand-name">TriageAI</div>
+        <div class="brand-sub">Autonomous product &amp; engineering agent</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="followupBtn" class="btn ghost" title="Run one follow-up cycle">Run follow-up cycle</button>
+      <div class="role-box">
+        <label for="roleSelect">Acting as</label>
+        <select id="roleSelect">
+          <option value="requester">Requester</option>
+          <option value="product_manager">Product manager</option>
+          <option value="engineer">Engineer</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div id="errorBanner" class="error-banner hidden"></div>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <button id="newBtn" class="btn primary wide">+ New request</button>
+
+      <div class="scenario-block">
+        <div class="section-label">Demo scenarios</div>
+        <button class="scenario" data-prompt="The collection dashboard is showing incorrect numbers.">
+          <span>1 · Ambiguous bug</span>
+          <small>Collection dashboard numbers</small>
+        </button>
+        <button class="scenario" data-prompt="We need AI to improve agent productivity.">
+          <span>2 · Ambiguous requirement</span>
+          <small>AI for agent productivity</small>
+        </button>
+        <button class="scenario" data-prompt="The system is not allowing agents to call customers after 7 PM. Please fix this.">
+          <span>3 · Incorrect initial classification</span>
+          <small>No calls after 7 PM</small>
+        </button>
+        <button class="scenario" data-prompt="We need a self-serve download option for the collections report so team leads don't have to ask ops every day.">
+          <span>4 · Conflicting information</span>
+          <small>Report download feature</small>
+        </button>
+        <button class="scenario" data-prompt="Customers are not receiving WhatsApp messages for payment reminders.">
+          <span>5 · Failed autonomous resolution</span>
+          <small>WhatsApp not delivered</small>
+        </button>
+      </div>
+
+      <div class="conversation-block">
+        <div class="section-label">Conversations</div>
+        <div id="conversationList" class="conversation-list"></div>
+      </div>
+    </aside>
+
+    <section class="chat-pane">
+      <div class="chat-header">
+        <div>
+          <div id="chatTitle" class="chat-title">New request</div>
+          <div id="chatMeta" class="chat-meta">Describe an issue or a product need in plain language.</div>
+        </div>
+        <span id="statusChip" class="chip">—</span>
+      </div>
+
+      <div id="messages" class="messages">
+        <div class="empty-state">
+          <h2>What's broken, or what do you need?</h2>
+          <p>Describe it the way you'd tell a colleague. The agent will ask for what's missing, classify the request, investigate or write a PRD, and follow it through.</p>
+        </div>
+      </div>
+
+      <form id="composer" class="composer">
+        <textarea id="input" rows="1" placeholder="e.g. Collection numbers don't match the finance report..."></textarea>
+        <button type="submit" class="btn primary">Send</button>
+        <div class="composer-hint">Enter to send · Shift+Enter for a new line</div>
+      </form>
+    </section>
+
+    <aside class="inspector">
+      <div class="tabs">
+        <button class="tab active" data-tab="context">Context</button>
+        <button class="tab" data-tab="work">Work</button>
+        <button class="tab" data-tab="tickets">Tickets</button>
+        <button class="tab" data-tab="audit">Audit</button>
+      </div>
+
+      <div class="tab-panel" id="panel-context"></div>
+      <div class="tab-panel hidden" id="panel-work"></div>
+      <div class="tab-panel hidden" id="panel-tickets"></div>
+      <div class="tab-panel hidden" id="panel-audit"></div>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

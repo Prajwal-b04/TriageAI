@@ -1,0 +1,15 @@
+{
+  "name": "triage-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Autonomous AI product & engineering agent for ambiguous ops requests",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "eval": "node scripts/eval.js",
+    "reset": "node -e \"require('./src/store').reset(); console.log('state reset')\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
